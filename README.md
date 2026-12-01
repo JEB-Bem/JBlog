@@ -1,4 +1,4 @@
-# J(eb's) Blog
+# J(ayden's) Blog
 
 This is my Blog, powered by [@hexojs/hexo](https://github.com/hexojs/hexo) —— a fast, simple & powerful blog framework which is powered by Node.js. 🚀
 

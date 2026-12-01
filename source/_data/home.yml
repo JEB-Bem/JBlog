@@ -6,8 +6,8 @@ hero:
 
 profile:
   name: 星潮星屿
-  greeting: Welcome, this is Jeb's blog
-  description: 一个喜欢瞎捣鼓的开发者，在这里记录系统与底层、密码学、Rust、Linux 以及各种造轮子实践。
+  greeting: Welcome, this is Jayden's blog
+  description: 一个喜欢瞎捣鼓的开发者，Linux 重度使用者，退役 CTFer
   path: /about/
   photo: /images/avatar.png
 
@@ -18,5 +18,5 @@ featured:
 
 recent:
   title: 最新文章
-  subtitle: 
+  subtitle:
   count: 6
