@@ -218,7 +218,7 @@ Program Headers:
 
 关于调试，也就是 GDB（pwndbg）的使用，有几篇很好的材料[^2]，为了更好的理解其所说的内容，可以先阅读这篇[前置内容](https://nju-projectn.github.io/ics-pa-gitbook/ics2026/0.5.html).
 
-[^2]: [GDB Tutorial](https://beej.us/guide/bggdb/)、[GDB Cheat Sheet](https://csapp.cs.cmu.edu/3e/docs/gdbnotes-x86-64.pdf)
+[^2]: [GDB Tutorial](https://beej.us/guide/bggdb/)、[GDB Cheat Sheet](https://csapp.cs.cmu.edu/3e/docs/gdbnotes-x86-64.pdf)、[Give me 15 minutes & I'll change your view of GDB\[Video\]](https://www.youtube.com/watch?v=PorfLSr3DDI)
 
 接下来我们以示例程序为例，演示一个简单*单文件 C 语言程序*的预处理、编译、汇编和链接过程[^3]，并做简单的调试.
 
