@@ -8,7 +8,7 @@ description: 欢迎来到计算机系统基础Ⅱ实验
 ---
 
 > - 本文提供[在线版本](https://chrjeb.cn/ics-lab3.html)，最新信息将会更新在在线版本上.
-> - 本文参考《<汇编语言>上机实验内容》蒋永国
+> - 本文参考 蒋永国《<汇编语言>上机实验内容》
 
 :::warn
 - Lab2 实验报告提交截止: <span style="color: orange;">2026-12-18 23:59</span>
@@ -40,7 +40,7 @@ Lab3 采用课上检查，你需要确保完全理解实验报告所写（先提
 
 ### 2.1 实验环境
 
-本次实验可以在 Windows、MacOS、Linux 上完成，请根据[计算机系统基础Ⅱ Lab3 DosLab 实验环境配置](/ics-lab3-env.html)完成实验环境配置.
+本次实验可以在 Windows、macOS、Linux 上完成，请根据[计算机系统基础Ⅱ Lab3 DosLab 实验环境配置](/ics-lab3-env.html)完成实验环境配置.
 
 ### 2.2 实验介绍
 
@@ -53,19 +53,18 @@ Lab3 采用课上检查，你需要确保完全理解实验报告所写（先提
 ```bash
 $ tree .
 .
+├── dosbox.conf
 ├── HELLO.S
 ├── installers
 ├── sublab2
 ├── sublab3
 ├── sublab4
-├── sublab5
-├── sublab6
-├── sublab7
 ├── docs
 └── tools
     ├── DEBUG.COM
     ├── edit.com
     ├── exe2bin.com
+    ├── CV.EXE
     ├── LINK.EXE
     └── MASM.EXE
 ```
@@ -73,16 +72,16 @@ $ tree .
 - *installers/* 是为大家提供的安装包，当网络不可用时，可以使用我们提供的安装包；
 - *HELLO.S* 为示例运行代码；
 - *tools/* 目录中是为大家提供的编辑、汇编、链接、调试等的工具；
-- *docs/* 是可供参考的手册，实验指南中会移动；
+- *docs/* 是可供参考的手册，实验指南中会引用；
 - *sublabX/* 为子实验目录.
 
-**在该目录下**启动一个终端，运行以下命令启动 DosBox:
+**在该目录下**启动一个终端，运行以下命令启动 DOSBox:
 
 ```bash
 $ dosbox .
 ```
 
-然后使用以下命令编译和链接 *HELLO.S* 文件（要求输入时，回车使用默认选项即可）：
+然后使用以下命令汇编和链接 *HELLO.S* 文件（要求输入时，回车使用默认选项即可）：
 
 ```bash
 C:\>TOOLS\MASM.EXE HELLO.S
@@ -104,15 +103,16 @@ C:\>TOOLS\LINK.EXE HELLO.OBJ
 
 :::tip
 - 怎么编写代码？  
-  你可以在 DosBox 中使用 `EDIT.COM` 工具编写，也可以使用你的宿主机中自带的编辑器.
-- 更好的完成本实验  
-  [neuviemeporte/mzretools](https://github.com/neuviemeporte/mzretools) 是一套类似于 readelf 的分析工具，可以查看 MZ 文件的相关信息，有兴趣的同学可以尝试使用；  
-  如果大家安装了 NASM，其默认提供了一个工具 *ndisasm*，可以用于反汇编.
+  你可以在 DOSBox 中使用 `EDIT.COM` 工具编写，也可以使用你的宿主机中自带的编辑器.
+- 更好地完成本实验  
+  - [neuviemeporte/mzretools](https://github.com/neuviemeporte/mzretools) 是一套类似于 readelf 的分析工具，可以查看 MZ 文件的相关信息，有兴趣的同学可以尝试使用；
+  - 如果大家安装了 NASM，其默认提供了一个工具 *ndisasm*，可以用于反汇编.
+  - 为了格式美观，请调整你的文本编辑器，将汇编代码的缩进宽度设置为 8
 :::
 
 ### 2.3 实验指南
 
-为了不在每一次手动指定 *MASM* 等工具的路径，可以在每次启动 dosbox 时注入 *tools/* 的路径到 *PATH* （希望你在配置环境的时候已经了解过环境变量的知识，注意这里的环境变量是供 DosBox 而非宿主机使用的），我们已经为大家提供了一个项目级的 *dosbox.conf*（避免污染全局的 conf）：
+为了不在每一次手动指定 *MASM* 等工具的路径，可以在每次启动 dosbox 时注入 *tools/* 的路径到 *PATH* （希望你在配置环境的时候已经了解过环境变量的知识，注意这里的环境变量是供 DOSBox 而非宿主机使用的），我们已经为大家提供了一个项目级的 *dosbox.conf*（避免污染全局的 conf）：
 
 ```js
 [autoexec]
@@ -139,7 +139,7 @@ dosbox . -userconf -conf ./dosbox.conf
 ![DEBUG(SYMDEB)的命令一览](./images/20261218-26dae2a58a9211f9.png)
 
 :::note
-DosBox 运行 `DEBUG.COM` 工具之后,一切立即数和地址数据默认为十六进制数,在输入时数的后面不需要后缀 `H`，也不需要前缀 `0x`（`0x` 前缀在 *DEBUB* 工具中本就**不合法**）.
+DOSBox 运行 `DEBUG.COM` 工具之后,一切立即数和地址数据默认为十六进制数,在输入时数的后面不需要后缀 `H`，也不需要前缀 `0x`（`0x` 前缀在 *DEBUG* 工具中本就**不合法**）.
 :::
 
 **任务** 将数据段（*DATA SEGMENT*）中的两个数求和，并将结果也保存在数据段中.
@@ -186,7 +186,7 @@ CS:010A  CB                RETF
   ```bash
   - A CS:0100
   0A9E:0100 MOV   AX,[0000]
-  0A9E:0103 MOV   AX,[0002]
+  0A9E:0103 ADD   AX,[0002]
   0A9E:0107 MOV   [0004],AX
   0A9E:010A RETF
   0A9E:010B
@@ -215,7 +215,7 @@ CS 7375
 
 ```bash
 -G =100 107
-AX=AA9E  BX=0000  CX=0000  DX=0000  SP=FFFD  BP=0000  SI=0000  DI=0000
+AX=0148  BX=0000  CX=0000  DX=0000  SP=FFFD  BP=0000  SI=0000  DI=0000
 DS=0A9E  ES=0A9E  SS=0A9E  CS=0A9E  IP=0107   NV UP EI NG NZ NA PO NC
 0A9E:0107 A30400         MOV    [0004],AX                          DS:0004=EA00
 ```
@@ -230,7 +230,7 @@ DS=0A9E  ES=0A9E  SS=0A9E  CS=0A9E  IP=0107   NV UP EI NG NZ NA PO NC
 0A9E:010E  MOV DI, 200H
 0A9E:0111  MOV CX, 0AH
 0A9E:0114  REP MOVSB
-0A9E:0116  REP MOVSB
+0A9E:0116
 ```
 
 使用 `G =10A 116` 运行程序（也可以手动使用 `R` 设置 `IP` 和 `CS` 的值，然后使用 `T` 单步执行）.
@@ -256,7 +256,7 @@ DS=0A9E  ES=0A9E  SS=0A9E  CS=0A9E  IP=0107   NV UP EI NG NZ NA PO NC
 
 - *MASM_v5.1.pdf 16.{1,2,3,4}* - p307-316
 
-::caut
+:::caut
 *MASM_v5.1.pdf p308* 第一段存在笔误：
 
 ```diff
@@ -273,7 +273,7 @@ DS=0A9E  ES=0A9E  SS=0A9E  CS=0A9E  IP=0107   NV UP EI NG NZ NA PO NC
 - The result of the operation is stored in the source operand.
 + The result of the operation is stored in the destination operand.
 ```
-::
+:::
 
 **实验步骤**
 
@@ -298,38 +298,69 @@ DS=0A9E  ES=0A9E  SS=0A9E  CS=0A9E  IP=0107   NV UP EI NG NZ NA PO NC
 **【实验目的】**
 
 1. 掌握汇编语言程序格式及其它命令的作用.
-2. 掌握汇编、连接、运行汇编程序的全过程，并能检查修改程序简单错误.
+2. 掌握汇编、链接、运行汇编程序的全过程，并能检查修改程序简单错误.
 
 **【实验内容】**
 
-**任务** 编写程序比较两个字符串是否相同.
+**任务** 补全 *sublab3/MAIN.S*：仅当两个字符串长度相同、且对应位置的每个字节都相等时，输出 `Match.`；否则输出 `NO Match!`.
+
+**阅读文档**
+
+- *MASM_v5.1.pdf 17.1.2.1 Comparing and Jumping* - p335-337；
+- *MASM_v5.1.pdf 18.4 Comparing Strings* - p371-372；
 
 **实验步骤**
 
-在 *sublab3/MAIN.S* 中编写正确代码. 然后编译、链接该程序：
+打开 *sublab3/MAIN.S*，首先阅读代码，`DATA` 段中的字符串 `string1`、`string2` 和 `mess1` 紧挨着存放，方便使用偏移来求字符串长度；
 
-```bash
-> CD SUBLAB3\
-> MASM MAIN.S
-> LINK MAIN.OBJ
-```
+程序首先将两个字符串长度分别放入 `AX` 和 `BX`，比较它们，若不等就转到 `miss`，相等时进行后续比较，即通过 `REPE CMPSB` 逐字节比较是否相等，决定是否跳到 `match`；最终输出比较结果.
 
-若没有报错，则可以直接运行该程序：
+你需要据此思路完成汇编代码编写，之后在 DOSBox 中进入实验目录，依次汇编、链接、运行（提示输入文件名时，回车使用默认值）：
 
-```bash
-> .\MAIN.EXE
-```
+   ```bash
+   > CD SUBLAB3\
+   > MASM MAIN.S
+   > LINK MAIN.OBJ
+   > .\MAIN.EXE
+   ```
 
-请自行解开不同 CASE 的测试用例，重新编译、汇编来进行测试.
+切换测试用例检验程序正确性时，先注释当前的两行 `string1`、`string2` 定义，再取消下一组的注释，确保每次只启用一组. 每次保存后都要重新执行 `MASM`、`LINK`，再运行新生成的 `MAIN.EXE`，对照预期输出：
+
+若结果不符，可用 `DEBUG MAIN.EXE` 调试.
 
 #### SubLab4 循环程序设计 (40%)
 
-#### SubLab5 分支程序设计 (附加，2%)
+**【实验目的】**
 
-#### SubLab6 子程序设计 (附加，3%)
+1. 加深对循环程序的理解.  
+2. 能构造出正确的循环结构并能实现较复杂的算法.  
 
-#### SubLab7 I/O程序设计 (附加，5%)
+**【实验内容】**
 
+**任务** 补全 *sublab4/MAIN.S*：从键盘读入恰好四个十六进制数字（接受 `0`–`9`、`A`–`F` 和 `a`–`f`）并输出对应的 16 位二进制数. 若遇到非法字符则立即输出 `Invalid input.` 并退出.
+
+**阅读文档**
+
+- *MASM_v5.1.pdf 16.6.1 AND Operations*、*16.6.2 OR Operations* - p320-322；*16.8 Shifting and Rotating Bits* - p325-327：理解如何用掩码处理 ASCII 字母，以及 `SHL` 对空出的低位和进位标志 `CF` 的影响.
+- *MASM_v5.1.pdf 17.2 Looping* - p343-344
+
+**实验步骤**
+
+1. 打开 *sublab4/MAIN.S*，从 `input_loop` 开始阅读. 每轮通过 `INT 21H` 的 `01H` 功能读入并回显一个字符；此时 `AL` 保存的是 ASCII 码，不是这个字符代表的数值. 补全 `CH` 的初值和四条 `CMP` 的比较边界：先判断数字；非数字经过 `AND` 统一大小写后，还要判断是否落在合法字母范围内. 注意：这里 `CMP` 的占位值是**字符边界**，不是循环次数.
+2. 跟踪 `success` 处的累积过程：每读入一个合法数字，就将 `BX` 左移四位，再把该数字写入空出的低四位. 例如上一个字符是 `1`，则本轮输入 `a` 后，`BX` 应从 `0001H` 变为 `001AH`. 注意输入阶段 `CH` 保存剩余位数；
+3. 阅读 `output_loop`：此时整个 `CX` 才用作循环计数器. 观察 `SHL BX,1` 把哪一位移入 `CF`，以及 `ADC DL,0` 如何将它变成可打印的字符. 思考：当 `BX` 一开始为零时，为什么仍会输出 16 个 `0`？
+4. 保存后在 DOSBox 中依次汇编、链接、运行. **每改一次源码，都要重新汇编、链接**.
+
+   ```bash
+   > CD SUBLAB4\
+   > MASM MAIN.S
+   > LINK MAIN.OBJ
+   > .\MAIN.EXE
+   ```
+
+若结果不符，可用 `DEBUG MAIN.EXE` 调试.
+
+**SubLab{5, 6, 7}** 不要求大家完成，感兴趣的同学联系助教尝试这些实验.
 
 ### 2.4 注意事项与提示
 
