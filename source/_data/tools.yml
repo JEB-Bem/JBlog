@@ -55,6 +55,12 @@ sections:
       - title: Scrensy
         description: 极其便捷的屏幕共享网站！
         url: https://screensy.marijn.it/
+  - title: 本地
+    description: Tools used on my labtop
+    items:
+      - title: Shotori
+        description: Wayland-native screenshot tool
+        url: https://github.com/shotori-screenshot/shotori
 
 
   - title: 设计
