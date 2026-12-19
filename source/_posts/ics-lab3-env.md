@@ -52,7 +52,7 @@ pacman -S dosbox
 若在打开 DosBox 后你的鼠标不可用，请使用 `Ctrl+F10`，想要退出请使用 `Ctrl+F9` 或使用命令 `exit`.
 :::
 
-:::spoi Linux
+::::spoi Linux
 
 使用你喜欢的编辑器（比如 vim）打开 DoxBox 在 Linux 上的配置文件（Windows 和 MacOS 请不要这样做）：
 
@@ -63,11 +63,20 @@ pacman -S dosbox
 $ vim ~/.dosbox/dosbox-<VersionNumber>.conf
 ```
 
-首先定位到 `[sdl]`，将 `output` 修改为：
+**\[edit 2026-12-19\]** 首先需要修改分辨率，因为大家使用的显示器大都是 2K、3K 甚至 4K 分辨率，**但如果你的显示器是 1K 的，就不需要修改了**！请直接进行下面的 `[cpu]` 相关的配置.
+
+定位到 `[sdl]`，将 `output` 修改为：
+
+```js
+output=openglnb
+```
+
+也可以修改为（推荐使用上面的 `openglnb`）:
 
 ```js
 output=opengl
 ```
+
 
 然后修改 `windowresolution` 为一个比较适宜的分辨率，你可以在修改后通过 `dosbox` 命令启动，来检查分辨率是否合适，比如助教的设置为：
 
@@ -77,15 +86,20 @@ windowresolution=2560x1600
 
 如果你希望全屏显示，可以将 `fullscreen` 设置为 `true`，将 `fullresolution` 也设置为刚刚的分辨率.
 
-接下来定位到 `[cpu]` 项，编辑其下方的 `core` 为：
+:::caut
+**\[edit 2026-12-19\]** 这时请一定启动 dosbox 检查，若没有正常显示 DOSBox 启动界面，需要将 `output` 修改回 `surface`，并**寻找其他方法来放大画面**.
+:::
+
+~~接下来定位到 \[cpu\] 项，编辑其下方的 core 为：~~  
+**\[edit 2026-12-19\]** 接下来定位到 `[cpu]` 项，编辑其下方的 `cputype` 为：
 
 ```js
-core=386
+cputype=386
 ```
 
 如此便配置完毕了.
 
-:::
+::::
 
 :::spoi Windows
 
