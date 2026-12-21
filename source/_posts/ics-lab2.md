@@ -55,7 +55,7 @@ $ bash -c "$(curl -sSLf 'https://chrjeb.cn/files/scripts/init-lab2.sh')"
 
 本次实验，你需要在**不使用** IDA Pro 等高级反编译工具的前提下，借助 `objdump`、`pwndbg`、`readelf` 等工具逆向我们提供的 bomb，还原出其中的部分检验逻辑，写出解法代码，如果你的解法是正确的，那么炸弹就成功拆除了，否则，就会引发爆炸，你应该不想看到下面的 ASCII Art：
 
-```text
+```ascii
      _.-^^---....,,--
  _--                  --_
 <                        >)
