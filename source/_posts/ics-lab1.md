@@ -167,7 +167,7 @@ Normalized.  +1.9218750000 X 2^(6)
 
 #### Online Judge
 
-完成实验后，使用 `make` 编译，确认代码没有问题后，使用 `make submit` 提交实验，OJ 开放后会返回一个查看评测结果的地址.
+\[Edit 2026-12-26\] 完成实验后，使用 `make` 编译，确认代码没有问题后，使用 `make submit` 提交实验，在[此处](https://chrjeb.cn/ics-lab1.html#Online-Judge)查看 OJ 评测结果.
 
 :::caut
 - 注意 OJ 只会使用你使用 `make` 命令提交的文件，这视为你认为这次 `make` 之后的结果是可以运行的. **使用 `make all` 等命令编译出来的结果即便是正确的，OJ 也不会用来评测，一定要运行 `make` 命令（没有任何参数）才算是你要提交当前修改完毕的代码文件**
